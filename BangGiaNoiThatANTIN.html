@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NỘI THẤT AN TÍN | Bảng Báo Giá & Hồ Sơ Năng Lực Thi Công Trọn Gói</title>
-  <meta name="description" content="Nội Thất AN TÍN - Thiết kế, sản xuất, thi công nội thất trọn gói cho nhà ở, văn phòng, khách sạn, showroom, công trình hành chính và công cộng. Hotline & Zalo: 0914 060 339." />
+  <title>NỘI THẤT AN TÍN | Bảng Báo Giá Vật Liệu An Cường, Phụ Kiện Häfele/Blum & Dự Toán</title>
+  <meta name="description" content="Nội Thất AN TÍN - Bảng giá ván MDF, HDF, Acrylic, Laminate An Cường, phụ kiện Häfele/Blum, thiết kế và thi công nội thất trọn gói. Hotline & Zalo: 0914 060 339." />
   <link rel="icon" type="image/png" href="assets/img/logo2ok.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,6 +69,35 @@
       border-color: transparent;
     }
 
+    .main-tab-active {
+      background: linear-gradient(135deg, #F2D679 0%, #D4AF37 55%, #B38A20 100%);
+      color: #071324;
+      font-weight: 800;
+      box-shadow: 0 10px 25px -6px rgba(212, 175, 55, 0.45);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-sheet {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .print-sheet input,
+      .print-sheet select {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -88,7 +117,7 @@
 <body class="antialiased selection:bg-[#D4AF37] selection:text-[#071324]">
 
   <!-- Top Contact Bar -->
-  <div class="bg-[#050E1B] border-b border-[#D4AF37]/20 text-xs sm:text-sm py-2 px-4">
+  <div class="no-print bg-[#050E1B] border-b border-[#D4AF37]/20 text-xs sm:text-sm py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-slate-300">
       <div class="flex items-center gap-4 flex-wrap">
         <span class="inline-flex items-center gap-1.5">
@@ -111,7 +140,7 @@
   </div>
 
   <!-- Main Sticky Header -->
-  <header class="sticky top-0 z-40 glass-navy border-b border-[#D4AF37]/25">
+  <header class="no-print sticky top-0 z-40 glass-navy border-b border-[#D4AF37]/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
         <img src="assets/img/logo2ok.png" alt="Logo Nội Thất An Tín" class="h-12 w-12 rounded-lg object-cover border border-[#D4AF37]/50 shadow-md" onerror="this.style.display='none'" />
@@ -127,8 +156,8 @@
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
         <a href="#dich-vu" class="hover:text-[#F2D679] transition">Dịch Vụ</a>
-        <a href="#bao-gia" class="hover:text-[#F2D679] transition">Bảng Báo Giá</a>
-        <a href="#du-toan" class="hover:text-[#F2D679] transition">Dự Toán Nhanh</a>
+        <a href="#bao-gia" onclick="switchPrimaryTab('materials')" class="hover:text-[#F2D679] transition">Bảng Giá Vật Liệu & Phụ Kiện</a>
+        <a href="#bao-gia" onclick="switchPrimaryTab('builder')" class="hover:text-[#F2D679] transition">Dự Toán Báo Giá</a>
         <a href="#cong-trinh" class="hover:text-[#F2D679] transition">5 Nhóm Công Trình</a>
         <a href="#media" class="hover:text-[#F2D679] transition">Hình Ảnh & Video</a>
       </nav>
@@ -137,7 +166,7 @@
         <a href="#tu-van" class="gold-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold shadow-lg">
           Nhận Báo Giá
         </a>
-        <button id="mobileMenuBtn" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg border border-[#D4AF37]/40 text-[#F2D679]">
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg border border-[#D4AF37]/40 text-[#F2D679]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -148,15 +177,16 @@
     <!-- Mobile Nav -->
     <div id="mobileMenu" class="hidden lg:hidden bg-[#0A1B2E] border-t border-[#D4AF37]/20 px-4 py-4 space-y-3 text-sm">
       <a href="#dich-vu" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Dịch Vụ Cốt Lõi</a>
-      <a href="#bao-gia" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Bảng Báo Giá Thiết Kế & Thi Công</a>
-      <a href="#du-toan" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Công Cụ Dự Toán Chi Phí</a>
+      <a href="#bao-gia" onclick="switchPrimaryTab('materials')" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Bảng Giá Vật Liệu & Phụ Kiện</a>
+      <a href="#bao-gia" onclick="switchPrimaryTab('builder')" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Dự Toán Báo Giá Chi Tiết</a>
+      <a href="#du-toan" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Ước Tính Nhanh Theo m²</a>
       <a href="#cong-trinh" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">5 Nhóm Công Trình Chuyên Sâu</a>
       <a href="#media" class="block py-1.5 text-slate-200 hover:text-[#F2D679]">Bộ Ấn Phẩm & Video Giới Thiệu</a>
     </div>
   </header>
 
   <!-- Hero Section with Brand Banner -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-[#0A1B2E] to-[#071324] pt-8 pb-16 lg:pt-12 lg:pb-20 border-b border-[#D4AF37]/20">
+  <section class="no-print relative overflow-hidden bg-gradient-to-b from-[#0A1B2E] to-[#071324] pt-8 pb-16 lg:pt-12 lg:pb-20 border-b border-[#D4AF37]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Featured Banner Showcase -->
       <div class="rounded-2xl overflow-hidden gold-border-strong shadow-2xl mb-10 bg-[#0A1B2E]">
@@ -171,21 +201,21 @@
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F2D679] text-xs sm:text-sm font-semibold">
-            <span>🏢</span> NỘI THẤT TIỆN NGHI • XƯỞNG SẢN XUẤT TRỰC TIẾP
+            <span>🏢</span> NỘI THẤT TIỆN NGHI • VÁN AN CƯỜNG & PHỤ KIỆN CHÍNH HÃNG
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
             Báo Giá Thiết Kế & Thi Công <span class="gold-gradient-text">Nội Thất Trọn Gói</span>
           </h1>
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            <strong>Nội Thất AN TÍN</strong> tập trung vào thiết kế, sản xuất gia công tại xưởng, thi công hoàn thiện và phân phối vật liệu cho không gian sống và làm việc: <em>nhà ở, biệt thự, chung cư, văn phòng, khách sạn, showroom và công trình công cộng</em>.
+            <strong>Nội Thất AN TÍN</strong> tập trung vào thiết kế 2D/3D, sản xuất gia công tại xưởng với vật liệu chuẩn <strong>An Cường (MDF, HDF, Acrylic, Laminate)</strong> và phụ kiện <strong>Häfele / Blum</strong>, thi công hoàn thiện cho nhà ở, văn phòng, khách sạn, showroom và công trình công cộng.
           </p>
 
           <div class="flex flex-wrap gap-3.5 pt-2">
-            <a href="#bao-gia" class="gold-btn px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2">
-              <span>📋</span> Xem Bảng Báo Giá Chi Tiết
+            <a href="#bao-gia" onclick="switchPrimaryTab('materials')" class="gold-btn px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2">
+              <span>🧱</span> Bảng Giá Vật Liệu & Phụ Kiện
             </a>
-            <a href="#du-toan" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border border-[#D4AF37]/60 text-[#F2D679] hover:bg-[#D4AF37]/10 transition inline-flex items-center gap-2">
-              <span>🧮</span> Tính Dự Toán Nhanh
+            <a href="#bao-gia" onclick="switchPrimaryTab('builder')" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border border-[#D4AF37]/60 text-[#F2D679] hover:bg-[#D4AF37]/10 transition inline-flex items-center gap-2">
+              <span>🧾</span> Lập Dự Toán Báo Giá
             </a>
             <a href="https://zalo.me/0914060339" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-white/10 text-white hover:bg-white/15 transition inline-flex items-center gap-2">
               <span>💬</span> Chat Zalo: 0914 060 339
@@ -210,7 +240,7 @@
             </li>
             <li class="flex items-start gap-3">
               <span class="text-[#D4AF37] font-bold mt-0.5">✓</span>
-              <span><strong>Xưởng sản xuất & gia công trực tiếp</strong> đồ gỗ, bàn ghế, tủ kệ — tối ưu đến 25% chi phí.</span>
+              <span><strong>Xưởng sản xuất & gia công trực tiếp</strong> ván An Cường, phụ kiện Häfele/Blum chính hãng.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="text-[#D4AF37] font-bold mt-0.5">✓</span>
@@ -232,7 +262,7 @@
   </section>
 
   <!-- 5 Core Business Pillars -->
-  <section id="dich-vu" class="py-16 lg:py-20 bg-[#071324]">
+  <section id="dich-vu" class="no-print py-16 lg:py-20 bg-[#071324]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Lĩnh Vực Hoạt Động Cốt Lõi</span>
@@ -245,7 +275,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Service 1 -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border hover:border-[#D4AF37] transition">
           <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-2xl mb-4">
             📐
@@ -256,18 +285,16 @@
           </p>
         </div>
 
-        <!-- Service 2 -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border hover:border-[#D4AF37] transition">
           <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-2xl mb-4">
             🪚
           </div>
           <h3 class="text-lg font-bold text-[#F2D679] mb-2">2. Sản Xuất & Gia Công Tại Xưởng</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Trực tiếp sản xuất đồ gỗ công nghiệp (An Cường, MDF chống ẩm), gỗ tự nhiên, bàn ghế, tủ bếp, tủ kệ tại xưởng và nhà máy theo kích thước may đo chuẩn xác.
+            Trực tiếp sản xuất đồ gỗ công nghiệp (An Cường MDF, HDF, Acrylic, Laminate), gỗ tự nhiên, bàn ghế, tủ bếp, tủ kệ tại xưởng theo kích thước may đo chuẩn xác.
           </p>
         </div>
 
-        <!-- Service 3 -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border hover:border-[#D4AF37] transition">
           <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-2xl mb-4">
             🏗️
@@ -278,7 +305,6 @@
           </p>
         </div>
 
-        <!-- Service 4 -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border hover:border-[#D4AF37] transition">
           <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-2xl mb-4">
             🛠️
@@ -289,7 +315,6 @@
           </p>
         </div>
 
-        <!-- Service 5 -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border hover:border-[#D4AF37] transition md:col-span-2 lg:col-span-2">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
             <div class="w-12 h-12 shrink-0 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-2xl">
@@ -298,7 +323,7 @@
             <div>
               <h3 class="text-lg font-bold text-[#F2D679] mb-1">5. Kinh Doanh & Phân Phối Sỉ Lẻ Nội Thất</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Cung cấp sỉ và lẻ đồ nội thất rời, hệ thống đèn chiếu sáng trang trí, rèm cửa, thảm trải sàn và các dòng vật liệu hoàn thiện cao cấp cho đại lý, nhà thầu và khách hàng cá nhân.
+                Cung cấp sỉ và lẻ đồ nội thất rời, phụ kiện tủ bếp Häfele/Blum, hệ thống đèn chiếu sáng trang trí, rèm cửa, thảm trải sàn và các dòng vật liệu hoàn thiện cao cấp.
               </p>
             </div>
           </div>
@@ -307,219 +332,221 @@
     </div>
   </section>
 
-  <!-- Detailed Pricing Section -->
+  <!-- Detailed Pricing Section (2 Main Tabs: Materials & Quotation Builder) -->
   <section id="bao-gia" class="py-16 lg:py-20 bg-[#0A1B2E] border-y border-[#D4AF37]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Báo Giá Tham Khảo Mới Nhất</span>
+      <div class="no-print text-center max-w-4xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Hệ Thống Báo Giá Chi Tiết & Bóc Tách Hạng Mục</span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
-          Bảng Báo Giá <span class="gold-gradient-text">Thiết Kế & Thi Công Nội Thất</span>
+          Bảng Giá Vật Liệu An Cường, Phụ Kiện <span class="gold-gradient-text">Häfele / Blum & Dự Toán</span>
         </h2>
         <p class="text-slate-300 mt-3 text-sm sm:text-base">
-          Đơn giá minh bạch theo từng nhóm công trình và vật liệu. Giảm ngay <strong>50% – 100% phí thiết kế</strong> khi thi công trọn gói tại Nội Thất An Tín.
+          Tra cứu đơn giá tham khảo các dòng ván <strong>MDF, HDF, Acrylic, Laminate An Cường</strong> và phụ kiện bếp/nội thất <strong>Häfele, Blum</strong>, sau đó bấm <strong>"+ Thêm vào báo giá"</strong> để lập bảng dự toán có chiết khấu và VAT.
         </p>
       </div>
 
-      <!-- Pricing Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
-        <button onclick="switchPriceTab('thiet-ke', this)" class="price-tab tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 transition">
-          1. Đơn Giá Thiết Kế 2D/3D
+      <!-- Two Primary Top Tabs -->
+      <div class="no-print grid sm:grid-cols-2 gap-3 max-w-3xl mx-auto mb-8 p-1.5 rounded-2xl bg-[#071324] border border-[#D4AF37]/35">
+        <button id="mainTabMaterials" type="button" onclick="switchPrimaryTab('materials')" class="main-tab-active py-3.5 px-5 rounded-xl text-sm sm:text-base transition flex items-center justify-center gap-2">
+          <span>🧱</span>
+          <span>Bảng Giá Vật Liệu & Phụ Kiện</span>
         </button>
-        <button onclick="switchPriceTab('nha-pho', this)" class="price-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
-          2. Thi Công Nhà Phố & Biệt Thự
-        </button>
-        <button onclick="switchPriceTab('van-phong', this)" class="price-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
-          3. Văn Phòng & Thương Mại
-        </button>
-        <button onclick="switchPriceTab('cai-tao', this)" class="price-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
-          4. Cải Tạo, Xây Dựng & Điện Nước
+        <button id="mainTabBuilder" type="button" onclick="switchPrimaryTab('builder')" class="py-3.5 px-5 rounded-xl text-sm sm:text-base text-slate-200 hover:text-[#F2D679] transition flex items-center justify-center gap-2">
+          <span>🧾</span>
+          <span>Dự Toán Báo Giá</span>
+          <span id="quoteItemBadge" class="px-2 py-0.5 text-xs rounded-full bg-[#D4AF37]/20 text-[#F2D679] font-bold">4</span>
         </button>
       </div>
 
-      <!-- Tab 1: Thiết kế -->
-      <div id="tab-thiet-ke" class="price-panel overflow-x-auto rounded-2xl gold-border bg-[#0F253E]">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="bg-[#071324] text-[#F2D679] text-xs sm:text-sm uppercase border-b border-[#D4AF37]/30">
-              <th class="py-4 px-5">Loại Hình Công Trình</th>
-              <th class="py-4 px-5">Phong Cách Hiện Đại</th>
-              <th class="py-4 px-5">Tân Cổ Điển / Luxury</th>
-              <th class="py-4 px-5">Hồ Sơ Bàn Giao</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700/60 text-sm text-slate-200">
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Nhà phố, Nhà liền kề, Chung cư</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">150.000 – 180.000 đ/m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">200.000 – 250.000 đ/m²</td>
-              <td class="py-4 px-5">Mặt bằng 2D, Phối cảnh 3D, Chi tiết đồ gỗ & M&E</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Biệt thự đơn lập / song lập</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">180.000 – 220.000 đ/m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">250.000 – 320.000 đ/m²</td>
-              <td class="py-4 px-5">Hồ sơ kiến trúc - nội thất 3D chi tiết từng phòng</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Văn phòng, Trụ sở công ty</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">120.000 – 160.000 đ/m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">180.000 – 220.000 đ/m²</td>
-              <td class="py-4 px-5">Layout công năng, 3D nhận diện thương hiệu, bản vẽ PCCC/điện mạng</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Showroom, Khách sạn, Nhà hàng, Spa</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">160.000 – 220.000 đ/m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">220.000 – 300.000 đ/m²</td>
-              <td class="py-4 px-5">Concept ánh sáng, quầy kệ trưng bày, chi tiết thi công</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Công trình hành chính & Công cộng</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">Báo giá theo quy mô</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">Báo giá theo hồ sơ mời thầu</td>
-              <td class="py-4 px-5">Đầy đủ hồ sơ kỹ thuật, dự toán khối lượng & tiêu chuẩn quy chuẩn</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- ==================== TAB 1: BẢNG GIÁ VẬT LIỆU & PHỤ KIỆN ==================== -->
+      <div id="primaryTabMaterials" class="space-y-6">
+        <!-- Sub-filter Pills & Search / Unit Controls -->
+        <div class="no-print bg-[#0F253E] rounded-2xl p-4 sm:p-5 gold-border space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Sub-tab Pills -->
+            <div class="flex flex-wrap gap-2" role="tablist">
+              <button type="button" onclick="setMaterialSubTab('all', this)" class="mat-subtab tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 transition">
+                Tất cả
+              </button>
+              <button type="button" onclick="setMaterialSubTab('ancuong', this)" class="mat-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
+                Ván An Cường (MDF / HDF / Acrylic / Laminate)
+              </button>
+              <button type="button" onclick="setMaterialSubTab('hafele', this)" class="mat-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
+                Phụ kiện Häfele
+              </button>
+              <button type="button" onclick="setMaterialSubTab('blum', this)" class="mat-subtab px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/40 text-slate-200 hover:border-[#D4AF37] transition">
+                Phụ kiện Blum
+              </button>
+            </div>
+
+            <div id="toastAddedBanner" class="hidden text-xs sm:text-sm font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-3.5 py-2 rounded-xl">
+              ✓ Đã thêm hạng mục vào tab <strong>Dự Toán Báo Giá</strong>
+            </div>
+          </div>
+
+          <!-- Search Box & Unit Filter -->
+          <div class="grid sm:grid-cols-12 gap-3 pt-1 border-t border-slate-700/60">
+            <div class="sm:col-span-8 relative">
+              <input
+                id="matSearchInput"
+                type="text"
+                oninput="renderMaterialTable()"
+                placeholder="Tìm mã hoặc tên vật liệu/phụ kiện: MDF, HDF, Acrylic, Laminate, Aventos HF, Tandembox, Free Flap, Inox 304..."
+                class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/35 px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#D4AF37]"
+              />
+            </div>
+            <div class="sm:col-span-4">
+              <select id="matUnitFilter" onchange="renderMaterialTable()" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/35 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+                <option value="all">Tất cả đơn vị tính (ĐVT)</option>
+                <option value="tấm">Đơn vị: tấm</option>
+                <option value="m²">Đơn vị: m²</option>
+                <option value="md">Đơn vị: md (mét dài)</option>
+                <option value="bộ/cái">Đơn vị: bộ / cái / cặp</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Material & Hardware Table -->
+        <div class="overflow-x-auto rounded-2xl gold-border bg-[#0F253E] shadow-xl">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-[#071324] text-[#F2D679] text-xs uppercase tracking-wider border-b border-[#D4AF37]/30">
+                <th class="py-4 px-4">Mã / Danh Mục</th>
+                <th class="py-4 px-4">Tên Vật Liệu / Phụ Kiện</th>
+                <th class="py-4 px-4">Quy Cách / Đặc Điểm Kỹ Thuật</th>
+                <th class="py-4 px-4">ĐVT</th>
+                <th class="py-4 px-4">Giá Tham Khảo (VNĐ)</th>
+                <th class="py-4 px-4 text-right no-print">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="materialPriceBody" class="divide-y divide-slate-700/60 text-xs sm:text-sm text-slate-200">
+              <!-- Rendered dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mandatory Market Disclaimer Note -->
+        <div class="rounded-2xl bg-[#071324]/90 border border-[#D4AF37]/35 p-4 sm:p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p class="font-bold text-[#F2D679] mb-1">📌 Lưu ý về đơn giá vật liệu & phụ kiện:</p>
+          <p>
+            Toàn bộ mức giá hiển thị trong bảng là <strong>giá ước tính tham khảo thị trường nội thất</strong> (tấm ván An Cường phổ biến khoảng <strong>95.000 – 900.000đ/tấm</strong> tùy loại và quy cách; tấm Laminate phổ thông khoảng <strong>155.000 – 360.000đ/tấm</strong>, dòng Kingdom/Formica cao hơn; ván phủ/gia công & tủ bếp/nội thất theo m² hoặc md; phụ kiện Häfele & Blum theo mã hàng). Đơn giá thực tế có thể thay đổi theo <strong>mã màu, quy cách, chính sách chiết khấu theo khối lượng, chi phí vận chuyển/gia công và chưa bao gồm VAT</strong>.
+          </p>
+        </div>
       </div>
 
-      <!-- Tab 2: Thi công nhà phố -->
-      <div id="tab-nha-pho" class="price-panel hidden overflow-x-auto rounded-2xl gold-border bg-[#0F253E]">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="bg-[#071324] text-[#F2D679] text-xs sm:text-sm uppercase border-b border-[#D4AF37]/30">
-              <th class="py-4 px-5">Hạng Mục Nội Thất Gỗ</th>
-              <th class="py-4 px-5">Quy Cách & Vật Liệu Chuẩn</th>
-              <th class="py-4 px-5">Đơn Vị</th>
-              <th class="py-4 px-5">Đơn Giá Tham Khảo</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700/60 text-sm text-slate-200">
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Tủ bếp trên & dưới</td>
-              <td class="py-4 px-5">Thùng MDF lõi xanh chống ẩm phủ Melamine / Cánh Acrylic bóng gương</td>
-              <td class="py-4 px-5">Mét dài</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">4.800.000 – 7.200.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Tủ quần áo kịch trần</td>
-              <td class="py-4 px-5">MDF chống ẩm An Cường, bản lề giảm chấn, ray bi 3 tầng</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">2.400.000 – 3.500.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Giường ngủ bọc nệm / gỗ</td>
-              <td class="py-4 px-5">Khung gỗ MDF lõi xanh kết hợp gỗ tự nhiên, kích thước 1m6 – 1m8</td>
-              <td class="py-4 px-5">Cái</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">6.500.000 – 12.500.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Vách ốp TV lam sóng & PVC vân đá</td>
-              <td class="py-4 px-5">Lam sóng nhựa/gỗ kết hợp tấm PVC vân đá, nẹp chỉ inox/nhôm mạ vàng</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">1.150.000 – 2.200.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Gói nội thất trọn gói Nhà phố / Căn hộ</td>
-              <td class="py-4 px-5">Phòng khách + Bếp + 2–3 Phòng ngủ (hoàn thiện chìa khóa trao tay)</td>
-              <td class="py-4 px-5">Gói</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">135.000.000 – 280.000.000 đ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <!-- ==================== TAB 2: DỰ TOÁN BÁO GIÁ ==================== -->
+      <div id="primaryTabBuilder" class="hidden space-y-6">
+        <div class="print-sheet bg-[#0F253E] rounded-3xl p-5 sm:p-8 gold-border-strong shadow-2xl space-y-6">
+          <!-- Header & Action Buttons -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#D4AF37]/25 pb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Bảng Bóc Tách & Tính Tổng Chi Phí</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+                Dự Toán Báo Giá Thi Công Nội Thất & Phụ Kiện
+              </h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Thêm trực tiếp từ tab <strong>Bảng Giá Vật Liệu & Phụ Kiện</strong> hoặc tự nhập hạng mục tủ bếp, tủ áo, kệ tivi, ván phủ & phụ kiện bên dưới.
+              </p>
+            </div>
 
-      <!-- Tab 3: Văn phòng & thương mại -->
-      <div id="tab-van-phong" class="price-panel hidden overflow-x-auto rounded-2xl gold-border bg-[#0F253E]">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="bg-[#071324] text-[#F2D679] text-xs sm:text-sm uppercase border-b border-[#D4AF37]/30">
-              <th class="py-4 px-5">Hạng Mục Văn Phòng / Showroom</th>
-              <th class="py-4 px-5">Mô Tả Kỹ Thuật</th>
-              <th class="py-4 px-5">Đơn Vị</th>
-              <th class="py-4 px-5">Đơn Giá Tham Khảo</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700/60 text-sm text-slate-200">
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Cụm bàn làm việc nhân viên (4–6 chỗ)</td>
-              <td class="py-4 px-5">Mặt gỗ Melamine dày 25mm, khung sắt sơn tĩnh điện, vách ngăn & hộp điện</td>
-              <td class="py-4 px-5">Chỗ ngồi</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">1.850.000 – 2.900.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Quầy lễ tân & Vách logo thương hiệu</td>
-              <td class="py-4 px-5">Gỗ MDF sơn 2K / Laminate, chữ nổi Mica/Inox hắt sáng LED</td>
-              <td class="py-4 px-5">Bộ</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">14.000.000 – 32.000.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Hệ tủ kệ trưng bày Showroom / Siêu thị</td>
-              <td class="py-4 px-5">Khung thép kết hợp đợt gỗ/kính cường lực, tích hợp đèn LED thanh</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">2.200.000 – 3.800.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Vách kính cường lực văn phòng (10mm)</td>
-              <td class="py-4 px-5">Kính cường lực Việt Nhật 10mm, nẹp nhôm sơn tĩnh điện, phụ kiện đồng bộ</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">850.000 – 1.250.000 đ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <div class="no-print flex flex-wrap gap-2.5">
+              <button type="button" onclick="addCustomQuoteRow()" class="gold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+                + Thêm hạng mục mới
+              </button>
+              <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#D4AF37]/60 text-[#F2D679] hover:bg-[#D4AF37]/10 transition">
+                🖨️ In / Xuất báo giá
+              </button>
+              <button type="button" onclick="resetSampleQuote()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/15 transition">
+                ↺ Reset mẫu
+              </button>
+            </div>
+          </div>
 
-      <!-- Tab 4: Cải tạo, xây dựng & điện nước -->
-      <div id="tab-cai-tao" class="price-panel hidden overflow-x-auto rounded-2xl gold-border bg-[#0F253E]">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="bg-[#071324] text-[#F2D679] text-xs sm:text-sm uppercase border-b border-[#D4AF37]/30">
-              <th class="py-4 px-5">Hạng Mục Xây Dựng & M&E</th>
-              <th class="py-4 px-5">Chi Tiết Thi Công</th>
-              <th class="py-4 px-5">Đơn Vị</th>
-              <th class="py-4 px-5">Đơn Giá Tham Khảo</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700/60 text-sm text-slate-200">
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Trần thạch cao khung chìm</td>
-              <td class="py-4 px-5">Khung xương Vĩnh Tường, tấm thạch cao Gyproc tiêu chuẩn / chống ẩm</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">165.000 – 230.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Sơn nước hoàn thiện nội/ngoại thất</td>
-              <td class="py-4 px-5">2 lớp bột trét + 1 lớp sơn lót + 2 lớp sơn phủ (Dulux / Jotun)</td>
-              <td class="py-4 px-5">m²</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">65.000 – 110.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Thi công cải tạo hệ thống Điện – Nước</td>
-              <td class="py-4 px-5">Dây Cadivi, ống Bình Minh, lắp đặt thiết bị chiếu sáng, ổ cắm, vệ sinh</td>
-              <td class="py-4 px-5">m² sàn</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">280.000 – 450.000 đ</td>
-            </tr>
-            <tr class="hover:bg-white/5">
-              <td class="py-4 px-5 font-semibold text-white">Cung cấp rèm cửa, thảm sàn, đèn trang trí</td>
-              <td class="py-4 px-5">Rèm vải 2 lớp chống nắng, thảm văn phòng/khách sạn, đèn chùm & rọi ray</td>
-              <td class="py-4 px-5">Chiết khấu</td>
-              <td class="py-4 px-5 text-[#F2D679] font-bold">Giá sỉ tại kho (-15% đến -30%)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <!-- Optional Project Info Strip -->
+          <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Tên công trình / Khách hàng</label>
+              <input type="text" placeholder="VD: Nhà phố Tân Sơn Nhì - Anh Minh" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/30 px-3.5 py-2 text-white focus:outline-none focus:border-[#D4AF37]" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Đơn vị lập báo giá</label>
+              <input type="text" value="NỘI THẤT AN TÍN (0914 060 339)" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/30 px-3.5 py-2 text-[#F2D679] font-medium focus:outline-none focus:border-[#D4AF37]" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Thuế suất VAT áp dụng</label>
+              <select id="quoteVatRate" onchange="recalculateBuilder()" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/30 px-3.5 py-2 text-white focus:outline-none focus:border-[#D4AF37]">
+                <option value="0.08" selected>VAT 8% (Chính sách giảm thuế hiện hành)</option>
+                <option value="0.10">VAT 10% (Thuế suất tiêu chuẩn)</option>
+                <option value="0">0% (Chưa cộng VAT)</option>
+              </select>
+            </div>
+          </div>
 
-      <p class="text-xs text-slate-400 mt-4 text-center">
-        * Lưu ý: Đơn giá trên mang tính chất tham khảo theo vật liệu tiêu chuẩn. Kỹ thuật viên Nội Thất An Tín khảo sát đo đạc thực tế miễn phí tại công trình để lập bảng dự toán chính xác 100%.
-      </p>
+          <!-- Editable Line Items Table -->
+          <div class="overflow-x-auto rounded-2xl border border-[#D4AF37]/30 bg-[#071324]">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-[#050E1B] text-[#F2D679] text-xs uppercase tracking-wider border-b border-[#D4AF37]/30">
+                  <th class="py-3.5 px-3 w-10 text-center">#</th>
+                  <th class="py-3.5 px-3">Hạng Mục / Vật Liệu / Phụ Kiện</th>
+                  <th class="py-3.5 px-3 w-24">ĐVT</th>
+                  <th class="py-3.5 px-3 w-28">SL / m² / md</th>
+                  <th class="py-3.5 px-3 w-36">Đơn Giá (đ)</th>
+                  <th class="py-3.5 px-3 w-24">CK (%)</th>
+                  <th class="py-3.5 px-3 w-36 text-right">Thành Tiền (đ)</th>
+                  <th class="py-3.5 px-3 w-12 text-center no-print">Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="builderItemsBody" class="divide-y divide-slate-800 text-xs sm:text-sm text-slate-200">
+                <!-- Rendered dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Summary Totals Breakdown -->
+          <div class="grid md:grid-cols-12 gap-6 items-start pt-2">
+            <div class="md:col-span-7 text-xs text-slate-300 space-y-1.5 bg-[#071324]/70 p-4 rounded-2xl border border-slate-700/60">
+              <p class="font-bold text-[#F2D679]">Ghi chú báo giá dự toán:</p>
+              <p>• Bạn có thể chỉnh trực tiếp <strong>SL / m² / md</strong> (số lượng, diện tích m², mét dài md), <strong>Đơn giá</strong> hoặc <strong>Chiết khấu (%)</strong> của từng dòng.</p>
+              <p>• Giá tham khảo mang tính ước tính thị trường; đơn giá chính thức tùy mã màu, quy cách, chiết khấu, chi phí vận chuyển/gia công và chưa gồm VAT nếu chọn 0%.</p>
+              <p>• Hỗ trợ tư vấn & khảo sát trực tiếp: <strong>85/19 Lê Liễu, P. Tân Sơn Nhì, Tp. HCM</strong> • Hotline & Zalo: <strong>0914 060 339</strong>.</p>
+            </div>
+
+            <div class="md:col-span-5 bg-[#071324] rounded-2xl p-5 border border-[#D4AF37]/45 space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-300">
+                <span>Tạm tính trước chiết khấu:</span>
+                <span id="sumSubtotal" class="font-semibold text-white">0 đ</span>
+              </div>
+              <div class="flex justify-between text-emerald-400">
+                <span>Tổng chiết khấu:</span>
+                <span id="sumDiscount" class="font-semibold">-0 đ</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>Thành tiền sau chiết khấu:</span>
+                <span id="sumAfterDiscount" class="font-semibold text-white">0 đ</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span id="labelVatRate">Thuế VAT (8%):</span>
+                <span id="sumVat" class="font-semibold text-white">0 đ</span>
+              </div>
+              <div class="pt-3 border-t border-[#D4AF37]/30 flex justify-between items-baseline">
+                <span class="font-bold text-[#F2D679] text-base">TỔNG CỘNG (VNĐ):</span>
+                <span id="sumGrandTotal" class="text-xl sm:text-2xl font-extrabold gold-gradient-text">0 đ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Interactive Cost Estimator -->
-  <section id="du-toan" class="py-16 lg:py-20 bg-[#071324]">
+  <section id="du-toan" class="no-print py-16 lg:py-20 bg-[#071324]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-[#0F253E] rounded-3xl p-6 sm:p-10 gold-border-strong shadow-2xl">
         <div class="text-center mb-8">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Công Cụ Ước Tính Chi Phí</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Công Cụ Ước Tính Nhanh Theo m²</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
             Dự Toán Nhanh Chi Phí Nội Thất An Tín
           </h2>
@@ -531,7 +558,7 @@
         <div class="grid md:grid-cols-2 gap-6">
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
+              <label for="estType" class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
                 1. Nhóm công trình của bạn
               </label>
               <select id="estType" onchange="calculateEstimate()" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
@@ -544,7 +571,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
+              <label for="estScope" class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
                 2. Gói dịch vụ cần thực hiện
               </label>
               <select id="estScope" onchange="calculateEstimate()" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
@@ -555,13 +582,13 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
+              <label for="estTier" class="block text-xs font-semibold uppercase tracking-wider text-[#F2D679] mb-1.5">
                 3. Phân khúc vật liệu
               </label>
               <select id="estTier" onchange="calculateEstimate()" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
                 <option value="1">Tiêu chuẩn Tiện Nghi (MDF chống ẩm Melamine, phụ kiện chuẩn)</option>
                 <option value="1.35">Cao cấp Hiện Đại (Gỗ An Cường, Acrylic/Laminate, đá nhân tạo)</option>
-                <option value="1.75">Luxury / Tân Cổ Điển (Gỗ tự nhiên kết hợp, sơn 2K, phụ kiện Hafele/Blum)</option>
+                <option value="1.75">Luxury / Tân Cổ Điển (Gỗ tự nhiên kết hợp, sơn 2K, phụ kiện Häfele/Blum)</option>
               </select>
             </div>
 
@@ -604,7 +631,7 @@
             </div>
 
             <div class="mt-6 space-y-2.5">
-              <button onclick="sendEstimateToZalo()" class="w-full gold-btn py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+              <button type="button" onclick="sendEstimateToZalo()" class="w-full gold-btn py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
                 <span>📲</span> Gửi Dự Toán Này Qua Zalo 0914 060 339
               </button>
               <a href="#tu-van" class="block text-center text-xs text-[#F2D679] hover:underline pt-1">
@@ -618,7 +645,7 @@
   </section>
 
   <!-- 5 Comprehensive Project Categories -->
-  <section id="cong-trinh" class="py-16 lg:py-20 bg-[#0A1B2E] border-t border-[#D4AF37]/20">
+  <section id="cong-trinh" class="no-print py-16 lg:py-20 bg-[#0A1B2E] border-t border-[#D4AF37]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Năng Lực Triển Khai Đa Dạng</span>
@@ -631,7 +658,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- 1. Civil -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border">
           <div class="flex items-center gap-3 mb-4">
             <span class="w-9 h-9 rounded-lg gold-btn flex items-center justify-center font-extrabold text-sm">01</span>
@@ -647,7 +673,6 @@
           </ul>
         </div>
 
-        <!-- 2. Office -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border">
           <div class="flex items-center gap-3 mb-4">
             <span class="w-9 h-9 rounded-lg gold-btn flex items-center justify-center font-extrabold text-sm">02</span>
@@ -661,7 +686,6 @@
           </ul>
         </div>
 
-        <!-- 3. Administrative -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border">
           <div class="flex items-center gap-3 mb-4">
             <span class="w-9 h-9 rounded-lg gold-btn flex items-center justify-center font-extrabold text-sm">03</span>
@@ -675,7 +699,6 @@
           </ul>
         </div>
 
-        <!-- 4. Commercial - Service -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border md:col-span-2 lg:col-span-1">
           <div class="flex items-center gap-3 mb-4">
             <span class="w-9 h-9 rounded-lg gold-btn flex items-center justify-center font-extrabold text-sm">04</span>
@@ -705,7 +728,6 @@
           </div>
         </div>
 
-        <!-- 5. Public Works -->
         <div class="bg-[#0F253E] rounded-2xl p-6 gold-border md:col-span-2">
           <div class="flex items-center gap-3 mb-4">
             <span class="w-9 h-9 rounded-lg gold-btn flex items-center justify-center font-extrabold text-sm">05</span>
@@ -763,7 +785,7 @@
   </section>
 
   <!-- Brand Posters, Logos & Video Gallery Section -->
-  <section id="media" class="py-16 lg:py-20 bg-[#071324] border-t border-[#D4AF37]/20">
+  <section id="media" class="no-print py-16 lg:py-20 bg-[#071324] border-t border-[#D4AF37]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Bộ Nhận Diện & Ấn Phẩm Truyền Thông</span>
@@ -775,7 +797,6 @@
         </p>
       </div>
 
-      <!-- Brand Posters & Logos Grid -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
         <div onclick="openLightbox('assets/img/Poster1.png')" class="cursor-pointer group bg-[#0F253E] rounded-2xl overflow-hidden gold-border hover:border-[#D4AF37] transition">
           <div class="aspect-[3/4] overflow-hidden bg-[#0A1B2E]">
@@ -830,14 +851,17 @@
               placeholder="Dán link YouTube của bạn để phát trực tiếp..."
               class="rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-3.5 py-2 text-xs sm:text-sm text-white w-64 sm:w-72 focus:outline-none focus:border-[#D4AF37]"
             />
-            <button onclick="loadCustomYoutube()" class="gold-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+            <button type="button" onclick="loadCustomYoutube()" class="gold-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
               Phát Video
             </button>
           </div>
         </div>
 
+        <div id="youtubeFeedback" class="hidden mb-4 text-xs text-amber-300 bg-amber-950/70 border border-amber-500/40 px-4 py-2.5 rounded-xl">
+          Vui lòng nhập đúng định dạng đường dẫn video YouTube (ví dụ: https://www.youtube.com/watch?v=...)
+        </div>
+
         <div class="grid lg:grid-cols-2 gap-6">
-          <!-- Primary YouTube Embed -->
           <div class="space-y-2.5">
             <div class="aspect-video rounded-2xl overflow-hidden border border-[#D4AF37]/40 bg-black">
               <iframe
@@ -855,7 +879,6 @@
             </p>
           </div>
 
-          <!-- Secondary Video / Factory Showcase -->
           <div class="space-y-2.5">
             <div class="aspect-video rounded-2xl overflow-hidden border border-[#D4AF37]/40 bg-black">
               <iframe
@@ -877,7 +900,7 @@
   </section>
 
   <!-- Consultation & Contact Section -->
-  <section id="tu-van" class="py-16 lg:py-20 bg-gradient-to-b from-[#0A1B2E] to-[#050E1B] border-t border-[#D4AF37]/25">
+  <section id="tu-van" class="no-print py-16 lg:py-20 bg-gradient-to-b from-[#0A1B2E] to-[#050E1B] border-t border-[#D4AF37]/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-5 space-y-5">
@@ -922,18 +945,18 @@
           <form onsubmit="submitQuoteRequest(event)" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Họ và tên Quý khách *</label>
+                <label for="custName" class="block text-xs font-semibold text-slate-300 mb-1">Họ và tên Quý khách *</label>
                 <input id="custName" type="text" required placeholder="Nhập họ tên..." class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Số điện thoại / Zalo *</label>
+                <label for="custPhone" class="block text-xs font-semibold text-slate-300 mb-1">Số điện thoại / Zalo *</label>
                 <input id="custPhone" type="tel" required placeholder="Nhập số điện thoại..." class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Loại công trình</label>
+                <label for="custProject" class="block text-xs font-semibold text-slate-300 mb-1">Loại công trình</label>
                 <select id="custProject" class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
                   <option>Nhà ở riêng lẻ / Nhà phố / Biệt thự</option>
                   <option>Chung cư / Căn hộ</option>
@@ -944,13 +967,13 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Khu vực / Địa chỉ công trình</label>
+                <label for="custLocation" class="block text-xs font-semibold text-slate-300 mb-1">Khu vực / Địa chỉ công trình</label>
                 <input id="custLocation" type="text" placeholder="VD: Tân Phú, TP. HCM..." class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Nhu cầu cụ thể (diện tích, hạng mục cần báo giá)</label>
+              <label for="custNote" class="block text-xs font-semibold text-slate-300 mb-1">Nhu cầu cụ thể (diện tích, hạng mục cần báo giá)</label>
               <textarea id="custNote" rows="3" placeholder="VD: Thiết kế và thi công nội thất nhà phố 1 trệt 2 lầu, diện tích 120m²..." class="w-full rounded-xl bg-[#071324] border border-[#D4AF37]/40 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"></textarea>
             </div>
 
@@ -964,7 +987,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#050E1B] border-t border-[#D4AF37]/25 py-8 px-4 text-center sm:text-left">
+  <footer class="no-print bg-[#050E1B] border-t border-[#D4AF37]/25 py-8 px-4 text-center sm:text-left">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
       <div class="flex items-center gap-3">
         <img src="assets/img/logo2ok.png" alt="Logo Nội Thất An Tín" class="h-10 w-10 rounded-lg object-cover border border-[#D4AF37]/40" onerror="this.style.display='none'" />
@@ -978,7 +1001,7 @@
   </footer>
 
   <!-- Floating Quick Call & Zalo Buttons -->
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5">
+  <div class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2.5">
     <a href="https://zalo.me/0914060339" target="_blank" rel="noopener" class="flex items-center gap-2 bg-[#0068FF] hover:bg-[#0056D6] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl transition">
       <span class="bg-white text-[#0068FF] font-extrabold px-1.5 py-0.5 rounded text-[11px]">Zalo</span>
       <span>0914 060 339</span>
@@ -990,41 +1013,453 @@
   </div>
 
   <!-- Image Lightbox Modal -->
-  <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+  <div id="lightboxModal" onclick="closeLightbox()" class="no-print hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
     <img id="lightboxImg" src="" alt="Xem chi tiết ấn phẩm Nội Thất An Tín" class="max-h-[90vh] max-w-[92vw] rounded-2xl border border-[#D4AF37]/60 shadow-2xl" />
   </div>
 
   <script>
-    // Mobile Menu Toggle
-    document.getElementById('mobileMenuBtn').addEventListener('click', function () {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
-    });
-
-    // Pricing Tabs Switcher
-    function switchPriceTab(tabKey, btn) {
-      document.querySelectorAll('.price-panel').forEach(panel => panel.classList.add('hidden'));
-      document.getElementById('tab-' + tabKey).classList.remove('hidden');
-
-      document.querySelectorAll('.price-tab').forEach(t => {
-        t.classList.remove('tab-active');
-        t.classList.add('text-slate-200');
-      });
-      btn.classList.add('tab-active');
-      btn.classList.remove('text-slate-200');
-    }
-
-    // Cost Estimator Logic
+    // Format VND helper
     function formatVND(amount) {
       return Math.round(amount).toLocaleString('vi-VN') + ' đ';
     }
 
-    function calculateEstimate() {
-      const type = document.getElementById('estType').value;
-      const scope = document.getElementById('estScope').value;
-      const tier = parseFloat(document.getElementById('estTier').value);
-      const area = parseInt(document.getElementById('estArea').value, 10);
+    // Primary Tab Switcher ("Bảng Giá Vật Liệu & Phụ Kiện" vs "Dự Toán Báo Giá")
+    function switchPrimaryTab(tabName) {
+      const matPanel = document.getElementById('primaryTabMaterials');
+      const builderPanel = document.getElementById('primaryTabBuilder');
+      const matBtn = document.getElementById('mainTabMaterials');
+      const builderBtn = document.getElementById('mainTabBuilder');
+      if (!matPanel || !builderPanel || !matBtn || !builderBtn) return;
 
-      document.getElementById('areaLabel').textContent = area + ' m²';
+      if (tabName === 'materials') {
+        matPanel.classList.remove('hidden');
+        builderPanel.classList.add('hidden');
+        matBtn.classList.add('main-tab-active');
+        matBtn.classList.remove('text-slate-200', 'hover:text-[#F2D679]');
+        builderBtn.classList.remove('main-tab-active');
+        builderBtn.classList.add('text-slate-200', 'hover:text-[#F2D679]');
+      } else {
+        builderPanel.classList.remove('hidden');
+        matPanel.classList.add('hidden');
+        builderBtn.classList.add('main-tab-active');
+        builderBtn.classList.remove('text-slate-200', 'hover:text-[#F2D679]');
+        matBtn.classList.remove('main-tab-active');
+        matBtn.classList.add('text-slate-200', 'hover:text-[#F2D679]');
+      }
+    }
+
+    // Reference Market Data: An Cường Boards (MDF, HDF, Acrylic, Laminate) + Häfele + Blum
+    const materialCatalog = [
+      // --- VÁN AN CƯỜNG ---
+      {
+        id: 'AC-MDF-17',
+        group: 'ancuong',
+        badge: 'An Cường • MDF',
+        name: 'Ván thô MDF lõi xanh chống ẩm An Cường (17mm)',
+        specs: 'Khổ 1220 x 2440 x 17mm, cốt xanh chống ẩm (giá tham khảo tấm ~95k–900k tùy loại & quy cách)',
+        unit: 'tấm',
+        unitBucket: 'tấm',
+        price: 420000
+      },
+      {
+        id: 'AC-HDF-17',
+        group: 'ancuong',
+        badge: 'An Cường • HDF',
+        name: 'Ván HDF siêu chống ẩm / Black HDF An Cường',
+        specs: 'Khổ 1220 x 2440 x 17mm, mật độ ép cao, chịu lực & chống ẩm vượt trội cho khu bếp/vệ sinh',
+        unit: 'tấm',
+        unitBucket: 'tấm',
+        price: 780000
+      },
+      {
+        id: 'AC-LAM-STD',
+        group: 'ancuong',
+        badge: 'An Cường • Laminate',
+        name: 'Tấm Laminate An Cường phổ thông (Basic / vân gỗ)',
+        specs: 'Bề mặt dán Laminate chống trầy xước, va đập (tấm lẻ ~155.000–360.000đ, dòng Kingdom/Formica cao hơn)',
+        unit: 'tấm',
+        unitBucket: 'tấm',
+        price: 290000
+      },
+      {
+        id: 'AC-LAM-KINGDOM',
+        group: 'ancuong',
+        badge: 'An Cường • Laminate',
+        name: 'Thi công nội thất tủ áo / kệ vách phủ Laminate An Cường',
+        specs: 'Cốt MDF lõi xanh chống ẩm phủ Laminate hoàn thiện (tham khảo m² hoàn thiện)',
+        unit: 'm²',
+        unitBucket: 'm²',
+        price: 3400000
+      },
+      {
+        id: 'AC-ACR-NOLINE',
+        group: 'ancuong',
+        badge: 'An Cường • Acrylic',
+        name: 'Tấm / Cánh phủ Acrylic bóng gương không đường line',
+        specs: 'Bề mặt bóng gương sang trọng, dễ vệ sinh, dán cạnh không đường line (tham khảo m²/tấm)',
+        unit: 'm²',
+        unitBucket: 'm²',
+        price: 1850000
+      },
+      {
+        id: 'AC-TUBEP-MIX',
+        group: 'ancuong',
+        badge: 'An Cường • Tủ Bếp',
+        name: 'Tủ bếp trọn bộ (thùng MDF lõi xanh + cánh Laminate/Acrylic)',
+        specs: 'Gia công lắp đặt theo mét dài (md) tiêu chuẩn tủ trên + dưới, chưa gồm mặt đá & phụ kiện',
+        unit: 'md',
+        unitBucket: 'md',
+        price: 6900000
+      },
+
+      // --- PHỤ KIỆN HÄFELE ---
+      {
+        id: 'HF-BL-315',
+        group: 'hafele',
+        badge: 'Häfele • Bản Lề',
+        name: 'Bản lề giảm chấn Häfele Inox / Thép (Thẳng / Trùm nửa / Lọt lòng)',
+        specs: 'Tích hợp giảm chấn đóng mở êm ái, phù hợp cánh gỗ tủ bếp & tủ áo',
+        unit: 'cái',
+        unitBucket: 'bộ/cái',
+        price: 55000
+      },
+      {
+        id: 'HF-FF-01',
+        group: 'hafele',
+        badge: 'Häfele • Tay Nâng',
+        name: 'Bộ tay nâng tủ trên Häfele Free Flap / Free Fold',
+        specs: 'Mở cánh tủ trên gọn gàng, giữ cánh ở mọi vị trí, chịu tải theo kích thước cánh',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 2450000
+      },
+      {
+        id: 'HF-CHEN-304',
+        group: 'hafele',
+        badge: 'Häfele • Kệ Bếp 304',
+        name: 'Giá bát đĩa / Kệ xoong nồi Inox 304 âm tủ Häfele (800mm)',
+        specs: 'Chất liệu Inox 304 chống gỉ sét, ray trượt giảm chấn, khay hứng nước tiện lợi',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 2650000
+      },
+      {
+        id: 'HF-DAOTHOT-304',
+        group: 'hafele',
+        badge: 'Häfele • Gia Vị & Dao Thớt',
+        name: 'Kệ dao thớt, gia vị & chai lọ Inox 304 Häfele (300–400mm)',
+        specs: 'Chia ngăn khoa học, ray giảm chấn toàn phần, lắp gọn khoang tủ dưới',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 2780000
+      },
+      {
+        id: 'HF-TUKHO-304',
+        group: 'hafele',
+        badge: 'Häfele • Tủ Đồ Khô',
+        name: 'Hệ tủ đồ khô cánh kéo / mở xoay Inox 304 Häfele (450–600mm)',
+        specs: 'Tối ưu sức chứa thực phẩm khô, đồ hộp, rổ Inox 304 bền bỉ',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 9800000
+      },
+
+      // --- PHỤ KIỆN BLUM ---
+      {
+        id: 'BL-CLIP-75B',
+        group: 'blum',
+        badge: 'Blum • Bản Lề',
+        name: 'Bản lề CLIP top BLUMOTION 107° giảm chấn Blum',
+        specs: 'Công nghệ giảm chấn BLUMOTION tích hợp sẵn, đóng nhẹ nhàng không tiếng ồn',
+        unit: 'cái',
+        unitBucket: 'bộ/cái',
+        price: 69000
+      },
+      {
+        id: 'BL-TANDEM-500',
+        group: 'blum',
+        badge: 'Blum • Ray Âm',
+        name: 'Ray trượt âm giảm chấn Blum TANDEM (400–550mm)',
+        specs: 'Ray âm toàn phần, chuyển động mượt mà, tích hợp giảm chấn hoặc nhấn mở TIP-ON',
+        unit: 'cặp',
+        unitBucket: 'bộ/cái',
+        price: 670000
+      },
+      {
+        id: 'BL-TANDEMBOX',
+        group: 'blum',
+        badge: 'Blum • Hộc Kéo',
+        name: 'Ray hộp ngăn kéo Blum TANDEMBOX / MERIVOBOX',
+        specs: 'Thành hộp mỏng gọn, tải trọng cao, dễ tháo lắp ngăn kéo khi vệ sinh',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 1250000
+      },
+      {
+        id: 'BL-AVENTOS-HF',
+        group: 'blum',
+        badge: 'Blum • Tay Nâng',
+        name: 'Bộ tay nâng Blum AVENTOS HF Top (mở 2 cánh xếp gập)',
+        specs: 'Phù hợp tủ bếp trên cao rộng, mở tự do không vướng tầm nhìn, tích hợp giảm chấn',
+        unit: 'bộ',
+        unitBucket: 'bộ/cái',
+        price: 3450000
+      }
+    ];
+
+    let activeMatGroup = 'all';
+
+    function setMaterialSubTab(group, btn) {
+      activeMatGroup = group;
+      document.querySelectorAll('.mat-subtab').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('text-slate-200');
+      });
+      if (btn) {
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-200');
+      }
+      renderMaterialTable();
+    }
+
+    function renderMaterialTable() {
+      const searchEl = document.getElementById('matSearchInput');
+      const unitEl = document.getElementById('matUnitFilter');
+      const tbody = document.getElementById('materialPriceBody');
+      if (!tbody) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const unitFilter = unitEl ? unitEl.value : 'all';
+
+      const filtered = materialCatalog.filter(item => {
+        const matchGroup = activeMatGroup === 'all' || item.group === activeMatGroup;
+        const matchUnit = unitFilter === 'all' || item.unitBucket === unitFilter;
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.specs.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q);
+        return matchGroup && matchUnit && matchText;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-slate-400">
+              Không tìm thấy vật liệu hoặc phụ kiện phù hợp với từ khóa/bộ lọc hiện tại.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-white/5 transition">
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <span class="block text-xs font-mono text-slate-400">${item.id}</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#D4AF37]/15 text-[#F2D679] text-[11px] font-semibold border border-[#D4AF37]/30">
+              ${item.badge}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 font-semibold text-white">${item.name}</td>
+          <td class="py-3.5 px-4 text-slate-300 text-xs sm:text-sm">${item.specs}</td>
+          <td class="py-3.5 px-4 font-medium text-slate-200 whitespace-nowrap">${item.unit}</td>
+          <td class="py-3.5 px-4 font-bold text-[#F2D679] whitespace-nowrap">${formatVND(item.price)}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap no-print">
+            <button type="button" onclick="addCatalogItemToQuote('${item.id}')" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-bold">
+              + Thêm vào báo giá
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Quotation Builder State
+    const sampleQuoteItems = [
+      { name: 'Tủ bếp trên & dưới (thùng MDF lõi xanh + cánh Laminate/Acrylic)', unit: 'md', qty: 4.5, price: 6900000, discount: 5 },
+      { name: 'Thi công nội thất tủ áo / kệ vách phủ Laminate An Cường', unit: 'm²', qty: 12, price: 3400000, discount: 0 },
+      { name: 'Bộ tay nâng Blum AVENTOS HF Top (mở 2 cánh xếp gập)', unit: 'bộ', qty: 1, price: 3450000, discount: 0 },
+      { name: 'Giá bát đĩa / Kệ xoong nồi Inox 304 âm tủ Häfele (800mm)', unit: 'bộ', qty: 2, price: 2650000, discount: 0 }
+    ];
+
+    let quoteItems = JSON.parse(JSON.stringify(sampleQuoteItems));
+
+    function updateQuoteBadge() {
+      const badge = document.getElementById('quoteItemBadge');
+      if (badge) badge.textContent = quoteItems.length;
+    }
+
+    function addCatalogItemToQuote(itemId) {
+      const found = materialCatalog.find(x => x.id === itemId);
+      if (!found) return;
+
+      const existing = quoteItems.find(q => q.name === found.name && q.unit === found.unit);
+      if (existing) {
+        existing.qty = Number((existing.qty + 1).toFixed(2));
+      } else {
+        quoteItems.push({
+          name: found.name,
+          unit: found.unit,
+          qty: 1,
+          price: found.price,
+          discount: 0
+        });
+      }
+
+      renderBuilderTable();
+      const banner = document.getElementById('toastAddedBanner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+      }
+    }
+
+    function addCustomQuoteRow() {
+      quoteItems.push({
+        name: 'Hạng mục nội thất / phụ kiện bổ sung',
+        unit: 'm²',
+        qty: 1,
+        price: 2500000,
+        discount: 0
+      });
+      renderBuilderTable();
+    }
+
+    function removeQuoteRow(idx) {
+      quoteItems.splice(idx, 1);
+      renderBuilderTable();
+    }
+
+    function updateQuoteField(idx, field, val) {
+      if (!quoteItems[idx]) return;
+      if (field === 'name' || field === 'unit') {
+        quoteItems[idx][field] = val;
+      } else {
+        const num = parseFloat(val);
+        quoteItems[idx][field] = isNaN(num) || num < 0 ? 0 : num;
+      }
+      recalculateBuilder();
+      const rowTotalEl = document.getElementById('rowTotal-' + idx);
+      if (rowTotalEl) {
+        rowTotalEl.textContent = formatVND(getLineTotal(quoteItems[idx]));
+      }
+    }
+
+    function getLineGross(item) {
+      return (item.qty || 0) * (item.price || 0);
+    }
+
+    function getLineDiscountAmount(item) {
+      const disc = Math.min(100, Math.max(0, item.discount || 0));
+      return getLineGross(item) * (disc / 100);
+    }
+
+    function getLineTotal(item) {
+      return getLineGross(item) - getLineDiscountAmount(item);
+    }
+
+    function renderBuilderTable() {
+      const tbody = document.getElementById('builderItemsBody');
+      if (!tbody) return;
+
+      if (quoteItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-8 px-4 text-center text-slate-400">
+              Chưa có hạng mục nào trong bảng dự toán. Hãy bấm <strong>"+ Thêm vào báo giá"</strong> ở tab bên cạnh hoặc bấm <strong>"+ Thêm hạng mục mới"</strong>.
+            </td>
+          </tr>`;
+        recalculateBuilder();
+        return;
+      }
+
+      tbody.innerHTML = quoteItems.map((item, idx) => `
+        <tr class="hover:bg-white/5">
+          <td class="py-3 px-3 text-center text-slate-400 font-semibold">${idx + 1}</td>
+          <td class="py-3 px-3">
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" oninput="updateQuoteField(${idx}, 'name', this.value)"
+                   class="w-full rounded-lg bg-[#0F253E] border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-[#D4AF37]" />
+          </td>
+          <td class="py-3 px-3">
+            <input type="text" value="${item.unit}" oninput="updateQuoteField(${idx}, 'unit', this.value)"
+                   class="w-full rounded-lg bg-[#0F253E] border border-slate-700 px-2 py-1.5 text-center text-slate-200 focus:outline-none focus:border-[#D4AF37]" />
+          </td>
+          <td class="py-3 px-3">
+            <input type="number" min="0" step="0.5" value="${item.qty}" oninput="updateQuoteField(${idx}, 'qty', this.value)"
+                   class="w-full rounded-lg bg-[#0F253E] border border-slate-700 px-2.5 py-1.5 text-right text-white focus:outline-none focus:border-[#D4AF37]" />
+          </td>
+          <td class="py-3 px-3">
+            <input type="number" min="0" step="1000" value="${item.price}" oninput="updateQuoteField(${idx}, 'price', this.value)"
+                   class="w-full rounded-lg bg-[#0F253E] border border-slate-700 px-2.5 py-1.5 text-right text-[#F2D679] font-semibold focus:outline-none focus:border-[#D4AF37]" />
+          </td>
+          <td class="py-3 px-3">
+            <input type="number" min="0" max="100" step="1" value="${item.discount}" oninput="updateQuoteField(${idx}, 'discount', this.value)"
+                   class="w-full rounded-lg bg-[#0F253E] border border-slate-700 px-2 py-1.5 text-right text-emerald-300 focus:outline-none focus:border-[#D4AF37]" />
+          </td>
+          <td id="rowTotal-${idx}" class="py-3 px-3 text-right font-bold text-white whitespace-nowrap">
+            ${formatVND(getLineTotal(item))}
+          </td>
+          <td class="py-3 px-3 text-center no-print">
+            <button type="button" onclick="removeQuoteRow(${idx})" title="Xóa hạng mục" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-1">
+              ✕
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      recalculateBuilder();
+    }
+
+    function recalculateBuilder() {
+      let subtotal = 0;
+      let totalDiscount = 0;
+
+      quoteItems.forEach(item => {
+        subtotal += getLineGross(item);
+        totalDiscount += getLineDiscountAmount(item);
+      });
+
+      const afterDiscount = Math.max(0, subtotal - totalDiscount);
+      const vatEl = document.getElementById('quoteVatRate');
+      const vatRate = parseFloat(vatEl ? vatEl.value : '0.08');
+      const vatAmount = afterDiscount * vatRate;
+      const grandTotal = afterDiscount + vatAmount;
+
+      const setTxt = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setTxt('sumSubtotal', formatVND(subtotal));
+      setTxt('sumDiscount', '-' + formatVND(totalDiscount));
+      setTxt('sumAfterDiscount', formatVND(afterDiscount));
+      setTxt('labelVatRate', `Thuế VAT (${Math.round(vatRate * 100)}%):`);
+      setTxt('sumVat', formatVND(vatAmount));
+      setTxt('sumGrandTotal', formatVND(grandTotal));
+      updateQuoteBadge();
+    }
+
+    function resetSampleQuote() {
+      quoteItems = JSON.parse(JSON.stringify(sampleQuoteItems));
+      renderBuilderTable();
+    }
+
+    // Quick m2 Cost Estimator Logic
+    function calculateEstimate() {
+      const typeEl = document.getElementById('estType');
+      const scopeEl = document.getElementById('estScope');
+      const tierEl = document.getElementById('estTier');
+      const areaEl = document.getElementById('estArea');
+      if (!typeEl || !scopeEl || !tierEl || !areaEl) return;
+
+      const type = typeEl.value;
+      const scope = scopeEl.value;
+      const tier = parseFloat(tierEl.value);
+      const area = parseInt(areaEl.value, 10);
+
+      const areaLabelEl = document.getElementById('areaLabel');
+      if (areaLabelEl) areaLabelEl.textContent = area + ' m²';
 
       const baseRates = {
         'nha-pho': { 'thiet-ke': 170000, 'tron-goi': 2200000, 'cai-tao-tron-goi': 3100000 },
@@ -1035,17 +1470,20 @@
       };
 
       const total = baseRates[type][scope] * area * tier;
-      document.getElementById('estResult').textContent = formatVND(total);
+      const resEl = document.getElementById('estResult');
+      if (resEl) resEl.textContent = formatVND(total);
 
       const discountEl = document.getElementById('estDiscount');
       const durationEl = document.getElementById('estDuration');
 
-      if (scope === 'thiet-ke') {
-        discountEl.textContent = 'Hoàn lại 100% khi ký thi công';
-        durationEl.textContent = area <= 150 ? '7 – 12 ngày làm việc' : '12 – 20 ngày làm việc';
-      } else {
-        discountEl.textContent = 'Miễn phí 100% thiết kế 2D/3D';
-        durationEl.textContent = area <= 150 ? '15 – 25 ngày làm việc' : '25 – 45 ngày làm việc';
+      if (discountEl && durationEl) {
+        if (scope === 'thiet-ke') {
+          discountEl.textContent = 'Hoàn lại 100% khi ký thi công';
+          durationEl.textContent = area <= 150 ? '7 – 12 ngày làm việc' : '12 – 20 ngày làm việc';
+        } else {
+          discountEl.textContent = 'Miễn phí 100% thiết kế 2D/3D';
+          durationEl.textContent = area <= 150 ? '15 – 25 ngày làm việc' : '25 – 45 ngày làm việc';
+        }
       }
     }
 
@@ -1058,18 +1496,22 @@
       window.open(`https://zalo.me/0914060339?text=${msg}`, '_blank');
     }
 
-    // Custom YouTube Embed Loader
+    // Custom YouTube Embed Loader (no alert())
     function loadCustomYoutube() {
-      const rawUrl = document.getElementById('youtubeUrlInput').value.trim();
+      const inputEl = document.getElementById('youtubeUrlInput');
+      const feedbackEl = document.getElementById('youtubeFeedback');
+      const frameEl = document.getElementById('mainYoutubeFrame');
+      if (!inputEl || !frameEl) return;
+
+      const rawUrl = inputEl.value.trim();
       if (!rawUrl) return;
-      let videoId = '';
       const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const match = rawUrl.match(regExp);
       if (match && match[1]) {
-        videoId = match[1];
-        document.getElementById('mainYoutubeFrame').src = 'https://www.youtube.com/embed/' + videoId;
-      } else {
-        alert('Vui lòng nhập đúng định dạng đường dẫn video YouTube (ví dụ: https://www.youtube.com/watch?v=...)');
+        if (feedbackEl) feedbackEl.classList.add('hidden');
+        frameEl.src = 'https://www.youtube.com/embed/' + match[1];
+      } else if (feedbackEl) {
+        feedbackEl.classList.remove('hidden');
       }
     }
 
@@ -1090,16 +1532,36 @@
 
     // Lightbox Functions
     function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxModal').classList.remove('hidden');
+      const img = document.getElementById('lightboxImg');
+      const modal = document.getElementById('lightboxModal');
+      if (img && modal) {
+        img.src = src;
+        modal.classList.remove('hidden');
+      }
     }
 
     function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
+      const modal = document.getElementById('lightboxModal');
+      if (modal) modal.classList.add('hidden');
     }
 
-    // Initialize default estimate
-    calculateEstimate();
+    // Safe DOMContentLoaded Initialization
+    document.addEventListener('DOMContentLoaded', function () {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      calculateEstimate();
+      renderMaterialTable();
+      renderBuilderTable();
+    });
   </script>
 </body>
 </html>
